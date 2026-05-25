@@ -1,13 +1,25 @@
 import { Routes } from '@angular/router';
 
 export const routes: Routes = [
-  {
-    path: 'home',
-    loadComponent: () => import('./home/home.page').then((m) => m.HomePage),
-  },
+
   {
     path: '',
-    redirectTo: 'home',
-    pathMatch: 'full',
+    redirectTo: 'avatar',
+    pathMatch: 'full'
   },
+
+  {
+    path: 'avatar',
+    loadComponent: () =>
+      import('./pages/avatar/avatar.page')
+        .then(m => m.AvatarPage)
+  },
+
+  {
+    path: 'button',
+    loadComponent: () =>
+      import('./pages/button/button.page')
+        .then(m => m.ButtonPage)
+  }
+
 ];
